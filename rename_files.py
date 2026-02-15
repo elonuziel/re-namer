@@ -33,5 +33,28 @@ def reverse_filenames(folder_path):
             print(f"Error renaming '{filename}': {e}")
 
 if __name__ == "__main__":
-    target_folder = "files_to_rename"
+    # Get list of directories
+    folders = [d for d in os.listdir('.') if os.path.isdir(d) and not d.startswith('.')]
+    
+    if not folders:
+        print("No folders found in current directory.")
+        exit()
+
+    print("\nAvailable folders:")
+    for i, folder in enumerate(folders):
+        print(f"{i + 1}. {folder}")
+
+    while True:
+        try:
+            choice = input(f"\nSelect a folder (1-{len(folders)}): ")
+            idx = int(choice) - 1
+            if 0 <= idx < len(folders):
+                target_folder = folders[idx]
+                break
+            print("Invalid selection. Try again.")
+        except ValueError:
+            print("Please enter a number.")
+            
+    print(f"\nProcessing folder: '{target_folder}'")
     reverse_filenames(target_folder)
+    input("\nPress Enter to exit...")

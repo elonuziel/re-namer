@@ -1,6 +1,6 @@
 # File Re-namer
 
-This project contains scripts to rename all files in a specific directory (`files_to_rename`). The scripts reverse the filename while keeping the file extension intact.
+This project contains scripts to rename all files in a specific directory. The scripts ask for the folder name (defaulting to `files_to_rename`) and reverse the filename while keeping the file extension intact.
 
 **Example:**
 *   Original: `ABC.mp3`
@@ -8,8 +8,9 @@ This project contains scripts to rename all files in a specific directory (`file
 
 ## Usage
 
-1.  Place the files you want to rename into the `files_to_rename` folder.
-2.  Run one of the scripts below depending on your preference.
+1.  Run one of the scripts below.
+2.  Enter the name of the folder containing the files you want to rename (e.g., `files_to_rename`).
+3.  Press Enter to use the default `files_to_rename` folder.
 
 ### Python
 

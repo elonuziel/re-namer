@@ -2,15 +2,43 @@
 chcp 65001 >nul
 setlocal enabledelayedexpansion
 
-REM Set the target folder relative to the script location
-set "target_dir=%~dp0files_to_rename"
-
-if not exist "%target_dir%" (
-    echo Directory "files_to_rename" does not exist.
-    exit /b 1
+echo Available folders:
+set "count=0"
+for /d %%D in (*) do (
+    set /a count+=1
+    set "folder[!count!]=%%D"
+    echo !count!. %%D
 )
 
-pushd "%target_dir%"
+if %count%==0 (
+    echo No folders found.
+    exit /b
+)
+
+:ask
+set "choice="
+set /p "choice=Select a folder (1-%count%): "
+if not defined choice goto ask
+
+REM Check if input is numeric (basic check)
+for /f "delims=0123456789" %%A in ("%choice%") do (
+    echo Invalid input. Please enter a number.
+    goto ask
+)
+
+if %choice% gtr %count% (
+    echo Invalid selection.
+    goto ask
+)
+if %choice% lss 1 (
+    echo Invalid selection.
+    goto ask
+)
+
+set "target_dir=%~dp0!folder[%choice%]!"
+echo Processing: !folder[%choice%]!
+
+pushd "!target_dir!"
 
 for %%F in (*) do (
     set "filename=%%~nF"
@@ -27,6 +55,8 @@ for %%F in (*) do (
 )
 
 popd
+echo Done.
+pause
 exit /b
 
 :reverse
