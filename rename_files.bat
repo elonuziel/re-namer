@@ -1,7 +1,8 @@
 @echo off
-chcp 65001 >nul
-setlocal enabledelayedexpansion
+chcp 65001 >nul  REM Set UTF-8 encoding for proper character handling
+setlocal enabledelayedexpansion  REM Enable delayed variable expansion
 
+REM List available folders in the current directory
 echo Available folders:
 set "count=0"
 for /d %%D in (*) do (
@@ -10,11 +11,13 @@ for /d %%D in (*) do (
     echo !count!. %%D
 )
 
+REM Exit if no folders are found
 if %count%==0 (
     echo No folders found.
     exit /b
 )
 
+REM Prompt user to select a folder
 :ask
 set "choice="
 set /p "choice=Select a folder (1-%count%): "
@@ -26,6 +29,7 @@ for /f "delims=0123456789" %%A in ("%choice%") do (
     goto ask
 )
 
+REM Validate the selected number is within range
 if %choice% gtr %count% (
     echo Invalid selection.
     goto ask
@@ -35,15 +39,19 @@ if %choice% lss 1 (
     goto ask
 )
 
+REM Set the target directory based on user selection
 set "target_dir=%~dp0!folder[%choice%]!"
 echo Processing: !folder[%choice%]!
 
+REM Change to the target directory
 pushd "!target_dir!"
 
+REM Loop through all files in the selected folder
 for %%F in (*) do (
     set "filename=%%~nF"
     set "extension=%%~xF"
     
+    REM Call the reverse function to reverse the filename
     call :reverse "!filename!" reversed_name
     
     REM Construct new filename
@@ -51,14 +59,16 @@ for %%F in (*) do (
     
     REM Rename the file
     ren "%%F" "!new_filename!"
-    echo Renamed: "%%F" -^> "!new_filename!"
+    echo Renamed: "%%F" -> "!new_filename!"
 )
 
+REM Return to the original directory
 popd
 echo Done.
 pause
 exit /b
 
+REM Function to reverse a string
 :reverse
 set "str=%~1"
 set "out="
